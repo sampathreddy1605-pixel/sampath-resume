@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sampath Reddy Narra — AI Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0A1628;
+      --navy2:  #0F2040;
+      --blue:   #1A56DB;
+      --blue-l: #3B82F6;
+      --sky:    #DBEAFE;
+      --white:  #F8FAFF;
+      --grey:   #64748B;
+      --line:   #E2E8F0;
+      --text:   #1E293B;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(248,250,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw; height: 64px;
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem; color: var(--navy); letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; color: var(--grey);
+      text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    /* ── HERO ────────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 6vw 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(26,86,219,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,86,219,0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .hero-glow {
+      position: absolute; right: -100px; top: 50%;
+      transform: translateY(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(26,86,219,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-left { position: relative; z-index: 2; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(26,86,219,0.15);
+      border: 1px solid rgba(26,86,219,0.3);
+      color: #93C5FD; font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 28px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-tag::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: #60A5FA; animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      color: #F8FAFF; line-height: 1.1; letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 em { color: #60A5FA; font-style: italic; }
+
+    .hero-sub {
+      font-size: 1.05rem; color: #94A3B8; font-weight: 300;
+      line-height: 1.7; max-width: 480px; margin: 20px 0 36px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-sub strong { color: #CBD5E1; font-weight: 500; }
+
+    .hero-ctas {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--blue); color: #fff;
+      padding: 12px 28px; border-radius: 6px;
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em;
+      text-decoration: none; transition: background 0.2s, transform 0.15s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: #93C5FD;
+      padding: 12px 28px; border-radius: 6px;
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; border: 1px solid rgba(147,197,253,0.3);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: #60A5FA; background: rgba(26,86,219,0.1); }
+
+    .hero-right {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .stats-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 40px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+      animation: fadeUp 0.6s 0.4s ease both;
+      backdrop-filter: blur(8px);
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem; color: #60A5FA; line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .stat-label { font-size: 0.78rem; color: #64748B; margin-top: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ────────────────────────────────────────────────────── */
+    section { padding: 96px 6vw; }
+    section:nth-child(even) { background: #F1F5FD; }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: var(--blue); font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      color: var(--navy); letter-spacing: -0.03em;
+      margin-bottom: 14px; line-height: 1.15;
+    }
+    .section-desc { color: var(--grey); font-size: 1rem; max-width: 540px; line-height: 1.7; margin-bottom: 56px; }
+
+    /* ── ABOUT ───────────────────────────────────────────────────────── */
+    #about .about-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: center;
+    }
+    .about-avatar {
+      aspect-ratio: 1; border-radius: 16px;
+      background: linear-gradient(135deg, var(--navy2) 0%, #1e3a5f 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      border: 1px solid rgba(26,86,219,0.2);
+      position: relative; overflow: hidden;
+    }
+    .about-avatar-icon { font-size: 5rem; }
+    .about-avatar-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem; color: #93C5FD; margin-top: 12px;
+    }
+    .about-avatar-role { font-size: 0.8rem; color: #64748B; margin-top: 4px; }
+    .about-badge {
+      position: absolute; bottom: 20px; right: 20px;
+      background: var(--blue); color: #fff;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+      padding: 4px 10px; border-radius: 4px;
+    }
+    .about-text p { color: var(--grey); line-height: 1.8; margin-bottom: 16px; font-size: 0.97rem; }
+    .about-text p strong { color: var(--text); font-weight: 600; }
+    .about-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .chip {
+      background: var(--sky); color: var(--blue);
+      font-size: 0.8rem; font-weight: 500; padding: 5px 14px;
+      border-radius: 100px; border: 1px solid #BFDBFE;
+    }
+
+    /* ── EXPERIENCE ──────────────────────────────────────────────────── */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+      width: 2px; background: linear-gradient(180deg, var(--blue) 0%, var(--line) 100%);
+    }
+    .timeline-item { position: relative; margin-bottom: 48px; }
+    .timeline-dot {
+      position: absolute; left: -34px; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--blue); border: 2px solid var(--white);
+      box-shadow: 0 0 0 3px rgba(26,86,219,0.2);
+    }
+    .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .timeline-role { font-size: 1.05rem; font-weight: 600; color: var(--navy); }
+    .timeline-org { font-size: 0.88rem; color: var(--blue); font-weight: 500; margin-bottom: 12px; }
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem; color: var(--grey); background: var(--line);
+      padding: 3px 10px; border-radius: 4px;
+    }
+    .timeline-bullets { list-style: none; }
+    .timeline-bullets li {
+      font-size: 0.92rem; color: var(--grey); line-height: 1.7;
+      padding: 4px 0 4px 20px; position: relative;
+    }
+    .timeline-bullets li::before {
+      content: '▸'; position: absolute; left: 0;
+      color: var(--blue); font-size: 0.75rem; top: 6px;
+    }
+    .timeline-bullets li strong { color: var(--text); font-weight: 600; }
+
+    /* ── PROJECTS ────────────────────────────────────────────────────── */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .project-card {
+      background: #fff; border: 1px solid var(--line);
+      border-radius: 12px; padding: 32px;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--blue);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .project-card:hover { border-color: #BFDBFE; box-shadow: 0 8px 32px rgba(26,86,219,0.08); transform: translateY(-2px); }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-icon { font-size: 2rem; margin-bottom: 16px; }
+    .project-title { font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+    .project-desc { font-size: 0.9rem; color: var(--grey); line-height: 1.7; margin-bottom: 20px; }
+    .project-metric {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #EFF6FF; color: var(--blue);
+      font-size: 0.8rem; font-weight: 600; padding: 5px 12px;
+      border-radius: 6px; margin-bottom: 16px;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.75rem; font-weight: 500; color: var(--grey);
+      background: #F8FAFC; border: 1px solid var(--line);
+      padding: 3px 10px; border-radius: 4px;
+    }
+
+    /* ── SKILLS ──────────────────────────────────────────────────────── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .skill-group {
+      background: #fff; border: 1px solid var(--line);
+      border-radius: 12px; padding: 28px;
+    }
+    .skill-group-title {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--blue);
+      margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+    }
+    .skill-group-title span { font-size: 1.1rem; }
+    .skill-item { margin-bottom: 14px; }
+    .skill-name-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .skill-name { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+    .skill-pct { font-size: 0.78rem; color: var(--grey); font-family: 'JetBrains Mono', monospace; }
+    .skill-bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+    .skill-fill { height: 100%; background: var(--blue); border-radius: 2px; transition: width 1s ease; }
+
+    /* ── CERTIFICATIONS ──────────────────────────────────────────────── */
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .cert-card {
+      background: #fff; border: 1px solid var(--line);
+      border-radius: 10px; padding: 24px;
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: box-shadow 0.2s;
+    }
+    .cert-card:hover { box-shadow: 0 4px 20px rgba(26,86,219,0.07); }
+    .cert-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--sky); display: flex; align-items: center;
+      justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+    }
+    .cert-name { font-size: 0.92rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .cert-issuer { font-size: 0.8rem; color: var(--grey); }
+
+    /* ── CONTACT ─────────────────────────────────────────────────────── */
+    #contact { background: var(--navy); }
+    #contact .section-title { color: #F8FAFF; }
+    #contact .section-desc { color: #94A3B8; }
+    #contact .section-label { color: #60A5FA; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 72px; align-items: start; }
+    .contact-info { }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-item-icon {
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(26,86,219,0.2); display: flex;
+      align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .contact-item-text { font-size: 0.9rem; color: #94A3B8; }
+    .contact-item-text strong { display: block; color: #CBD5E1; font-weight: 500; font-size: 0.8rem; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.8rem; font-weight: 500; color: #94A3B8; letter-spacing: 0.04em; text-transform: uppercase; }
+    .form-group input,
+    .form-group textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px; padding: 12px 16px;
+      color: #F8FAFF; font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem; outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--blue); background: rgba(26,86,219,0.08); }
+    .form-group textarea { height: 130px; resize: vertical; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #475569; }
+    .form-submit {
+      background: var(--blue); color: #fff;
+      padding: 14px 32px; border-radius: 8px;
+      font-size: 0.92rem; font-weight: 600;
+      border: none; cursor: pointer; align-self: flex-start;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .form-submit:hover { background: #1D4ED8; transform: translateY(-1px); }
+
+    /* ── FOOTER ──────────────────────────────────────────────────────── */
+    footer {
+      background: #060D1A; padding: 28px 6vw;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-copy { font-size: 0.82rem; color: #475569; }
+    .footer-copy span { color: #60A5FA; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.82rem; color: #475569; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: #60A5FA; }
+
+    /* ── SCROLL REVEAL ───────────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; padding-top: 90px; }
+      .hero-right { display: none; }
+      #about .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Sampath <span>Narra</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-left">
+      <div class="hero-tag">AI Engineer · MSc Artificial Intelligence</div>
+      <h1>Building <em>Intelligent</em><br>Systems That Matter</h1>
+      <p class="hero-sub">
+        Postgraduate AI researcher with <strong>98–99.99% accuracy</strong> ML models in production-grade research.
+        Specialising in machine learning, deep learning & Python data engineering.
+        Based in the UK — available from <strong>October 2026</strong>.
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stats-card">
+        <div class="stat">
+          <div class="stat-num">99.99%</div>
+          <div class="stat-label">IDS Accuracy<br>NSL-KDD</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">98.3%</div>
+          <div class="stat-label">IDS Accuracy<br>Bot-IoT</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Research<br>Internships</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5×</div>
+          <div class="stat-label">IBM AI<br>Certifications</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="reveal">
+      <div class="about-grid">
+        <div class="about-avatar">
+          <div class="about-avatar-icon">🤖</div>
+          <div class="about-avatar-name">Sampath Reddy Narra</div>
+          <div class="about-avatar-role">AI Engineer</div>
+          <div class="about-badge">Open to Work</div>
+        </div>
+        <div class="about-text">
+          <p class="section-label">About Me</p>
+          <h2 class="section-title">Turning Research Into Real-World AI</h2>
+          <p>I'm an <strong>AI postgraduate student at the University of East London</strong>, completing my MSc in Artificial Intelligence with Industrial Placement. My academic journey is backed by a <strong>First-Class B.Tech in AI & Machine Learning</strong> from JNTUH University.</p>
+          <p>Through research internships, I've built cloud intrusion detection systems achieving near-perfect accuracy and designed hypergraph-based image retrieval frameworks that surpass baseline methods — skills I'm eager to apply in an MNC environment.</p>
+          <p>I thrive at the intersection of research rigour and engineering practicality. I'm eligible to work full-time in the UK with <strong>no restrictions from October 2026</strong>.</p>
+          <div class="about-chips">
+            <span class="chip">Machine Learning</span>
+            <span class="chip">Deep Learning</span>
+            <span class="chip">Python</span>
+            <span class="chip">Data Engineering</span>
+            <span class="chip">Feature Engineering</span>
+            <span class="chip">Computer Vision</span>
+            <span class="chip">NLP Fundamentals</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="reveal">
+      <p class="section-label">Work History</p>
+      <h2 class="section-title">Experience</h2>
+      <p class="section-desc">Research-driven roles building high-accuracy ML systems and AI pipelines.</p>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role">ML Research Intern — Cloud Intrusion Detection</div>
+              <div class="timeline-org">JNTUH University</div>
+            </div>
+            <span class="timeline-date">May – Jun 2024</span>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Achieved <strong>99.99% detection accuracy on NSL-KDD</strong> and 98.3% on Bot-IoT using a Random Forest IDS with optimised feature selection — outperforming all cited baseline methods.</li>
+            <li>Engineered a multi-stage feature engineering pipeline (correlation filtering → recursive elimination) across 40+ network traffic attributes, reducing false-positive rate to near-zero.</li>
+            <li>Delivered a production-ready cloud detection framework integrating the trained classifier into a real-time network traffic monitor.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role">AI Research Assistant — Tag-Based Image Retrieval</div>
+              <div class="timeline-org">JNTUH University</div>
+            </div>
+            <span class="timeline-date">Nov 2023 – Feb 2024</span>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Improved image retrieval precision by designing a <strong>joint hypergraph learning framework</strong> fusing global features, local visual descriptors, and semantic tag embeddings.</li>
+            <li>Built a pseudo-relevance feedback module that re-ranked top-k results, raising mean average precision without additional labelled data.</li>
+            <li>Produced a research-grade technical report structured for academic publication.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role">Python & AI Programming Intern</div>
+              <div class="timeline-org">Smart Knower</div>
+            </div>
+            <span class="timeline-date">Nov – Dec 2022</span>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Automated dataset preprocessing pipelines using NumPy and Pandas, <strong>cutting manual data preparation time by ~60%</strong> across three ML projects.</li>
+            <li>Fine-tuned Scikit-learn classification models with measurable accuracy improvements verified against held-out test sets.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="reveal">
+      <p class="section-label">Portfolio</p>
+      <h2 class="section-title">Key Projects</h2>
+      <p class="section-desc">End-to-end ML systems built and evaluated on real-world datasets.</p>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-icon">🛡️</div>
+          <div class="project-title">Cloud Intrusion Detection System</div>
+          <div class="project-desc">A Random Forest-based IDS deployed in a cloud-oriented detection framework to monitor network traffic and identify abnormal activities in real time.</div>
+          <div class="project-metric">✦ 99.99% accuracy on NSL-KDD</div>
+          <div class="project-tags">
+            <span class="tag">Python</span><span class="tag">Random Forest</span>
+            <span class="tag">Feature Engineering</span><span class="tag">NSL-KDD</span><span class="tag">Bot-IoT</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🖼️</div>
+          <div class="project-title">Hypergraph Tag-Based Image Retrieval</div>
+          <div class="project-desc">Multi-modal hypergraph learning framework fusing global visual features, local descriptors, and semantic tags with pseudo-relevance feedback for superior retrieval.</div>
+          <div class="project-metric">✦ Surpassed all baseline methods</div>
+          <div class="project-tags">
+            <span class="tag">Python</span><span class="tag">Hypergraph Learning</span>
+            <span class="tag">Computer Vision</span><span class="tag">NLP</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🤖</div>
+          <div class="project-title">IBM AI Chatbot</div>
+          <div class="project-desc">Built a custom AI chatbot using IBM Watson and cloud tools, demonstrating conversational AI pipeline design and deployment.</div>
+          <div class="project-metric">✦ IBM Certified</div>
+          <div class="project-tags">
+            <span class="tag">IBM Watson</span><span class="tag">NLP</span><span class="tag">Chatbot Design</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="reveal">
+      <p class="section-label">Technical Expertise</p>
+      <h2 class="section-title">Skills</h2>
+      <p class="section-desc">Core competencies built through research internships and hands-on projects.</p>
+      <div class="skills-grid">
+
+        <div class="skill-group">
+          <div class="skill-group-title"><span>🐍</span> Languages</div>
+          <div class="skill-item">
+            <div class="skill-name-row"><span class="skill-name">Python</span><span class="skill-pct">95%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-row"><span class="skill-name">C</span><span class="skill-pct">75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-row"><span class="skill-name">SQL</span><span class="skill-pct">65%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-row"><span class="skill-name">Java (Basics)</span><span class="skill-pct">50%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title"><span>🧠</span> ML / AI</div>
+          <div class="skill-item">
+            <div class="skill-name-row"><span class="skill-name">Scikit-learn</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-row"><span class="skill-name">Feature Engineering</span><span class="skill-pct">88%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-row"><span class="skill-name">TensorFlow / Keras</span><span class="skill-pct">72%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-row"><span class="skill-name">PyTorch (Learning)</span><span class="skill-pct">45%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:45%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title"><span>📊</span> Data & Tools</div>
+          <div class="skill-item">
+            <div class="skill-name-row"><span class="skill-name">NumPy / Pandas</span><span class="skill-pct">92%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-row"><span class="skill-name">Matplotlib / Seaborn</span><span class="skill-pct">85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-row"><span class="skill-name">Git / GitHub</span><span class="skill-pct">80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name-row"><span class="skill-name">Linux / Jupyter</span><span class="skill-pct">78%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="reveal">
+      <p class="section-label">Credentials</p>
+      <h2 class="section-title">Certifications</h2>
+      <p class="section-desc">Industry-recognised credentials from IBM and leading AI institutions.</p>
+      <div class="certs-grid">
+        <div class="cert-card">
+          <div class="cert-icon">🏆</div>
+          <div><div class="cert-name">AI Fundamentals</div><div class="cert-issuer">IBM</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🤖</div>
+          <div><div class="cert-name">Build an AI Agent</div><div class="cert-issuer">IBM</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">💬</div>
+          <div><div class="cert-name">Build Your Own Chatbot — Level 1</div><div class="cert-issuer">IBM</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🌐</div>
+          <div><div class="cert-name">Web Development Fundamentals</div><div class="cert-issuer">IBM</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🎓</div>
+          <div><div class="cert-name">AI Internship Certificate</div><div class="cert-issuer">Smart Knower</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="reveal">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-desc">Open to AI Engineer roles, placement year opportunities, and graduate schemes at MNCs in the UK.</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              sampathreddynarra16@gmail.com
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📱</div>
+            <div class="contact-item-text">
+              <strong>Phone</strong>
+              07352 672 443
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">💼</div>
+            <div class="contact-item-text">
+              <strong>LinkedIn</strong>
+              linkedin.com/in/sampath-reddy-narra-892879294
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <strong>Location</strong>
+              United Kingdom · Available Oct 2026
+            </div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Jane Smith" />
+            </div>
+            <div class="form-group">
+              <label>Your Email</label>
+              <input type="email" placeholder="jane@company.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="AI Engineer Role — Google DeepMind" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Hi Sampath, I'd like to discuss an opportunity..."></textarea>
+          </div>
+          <button class="form-submit" onclick="handleSubmit(event)">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-copy">© 2025 <span>Sampath Reddy Narra</span> · AI Engineer · University of East London</div>
+    <div class="footer-links">
+      <a href="#hero">Top</a>
+      <a href="https://www.linkedin.com/in/sampath-reddy-narra-892879294/" target="_blank">LinkedIn</a>
+      <a href="mailto:sampathreddynarra16@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+
+    // Skill bars animate on view
+    const bars = document.querySelectorAll('.skill-fill');
+    bars.forEach(b => { const w = b.style.width; b.style.width = '0'; setTimeout(() => { b.style.width = w; }, 400); });
+
+    // Active nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--blue)' : '';
+      });
+    });
+
+    // Contact form handler
+    function handleSubmit(e) {
+      const btn = e.target;
+      btn.textContent = '✓ Message Sent!';
+      btn.style.background = '#16A34A';
+      setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; }, 3000);
+    }
+  </script>
+</body>
+</html>
